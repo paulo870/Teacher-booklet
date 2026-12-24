@@ -2,8 +2,8 @@
    Works in local preview mode without Supabase.
    For shared accounts and cross-device progress, configure Supabase in this file
    and run sql/setup.sql. */
-const SUPABASE_URL = ""; // e.g. https://YOUR_PROJECT.supabase.co
-const SUPABASE_ANON_KEY = ""; // Supabase anon/public key only. NEVER put service_role here.
+const SUPABASE_URL = "https://dnholdaihscbzumjdyuv.supabase.co/rest/v1/"; // e.g. https://YOUR_PROJECT.supabase.co
+const SUPABASE_ANON_KEY = "sb_publishable_W9iO5HPlFCAwjnkQPLZC7A_Qw69pROq"; // Supabase anon/public key only. NEVER put service_role here.
 const CONTENT = window.ACADEMY_CONTENT;
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
