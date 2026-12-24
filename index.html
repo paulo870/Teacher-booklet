@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08151d">
+  <meta name="description" content="Academia Poliglota Teachers Academy — official teacher onboarding and development.">
+  <title>Teachers Academy | Academia Poliglota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-mark">P<span>.</span></div>
+      <div><strong>ACADEMIA POLIGLOTA</strong><small>TEACHERS ACADEMY</small></div>
+    </div>
+    <div class="auth-card">
+      <div class="eyebrow">OFFICIAL TEACHER ONBOARDING</div>
+      <h1>Welcome to your<br><span>Teachers Academy.</span></h1>
+      <p class="muted">Learn how we teach, how we work and how to use the tools that support every class.</p>
+      <div class="auth-tabs"><button class="auth-tab active">Institutional sign-in</button></div>
+      <form id="auth-form">
+        <label class="field">Email address<input id="auth-email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+        <label class="field">Password<input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary btn-wide" id="auth-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="auth-note" id="auth-note">Your account is created by the Academia Poliglota Academic Coordinator. If you need access, contact paulo@poliglotaangola.com.</p>
+      <div class="demo-note" id="demo-note"><strong>Preview mode:</strong> Supabase is not configured. Preview progress is stored only in this browser and is not an official training record.</div>
+    </div>
+    <div class="auth-footer">KNOW · TEACH · OPERATE <span>© Academia Poliglota</span></div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">P<span>.</span></div>
+        <div class="brand-copy"><strong>POLIGLOTA</strong><small>TEACHERS ACADEMY</small></div>
+      </div>
+      <div class="sidebar-label">LEARNING SPACE</div>
+      <nav id="main-nav" class="main-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item" data-view="handbook"><span class="nav-icon">▤</span>Teacher handbook</button>
+        <button class="nav-item" data-view="courses"><span class="nav-icon">▦</span>Training modules</button>
+        <button class="nav-item" data-view="templates"><span class="nav-icon">▧</span>Templates & resources</button>
+        <button class="nav-item" data-view="glossary"><span class="nav-icon">Aa</span>Quick reference</button>
+        <button class="nav-item" data-view="assessment"><span class="nav-icon">✓</span>Assessment & certification</button>
+        <button class="nav-item admin-only hidden" data-view="admin"><span class="nav-icon">◫</span>Administration</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-dot"></span><div><strong>Need support?</strong><small>Contact Academic Coordination.</small></div></div>
+        <button class="nav-item" id="signout-btn"><span class="nav-icon">↪</span>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">ACADEMIA POLIGLOTA <span>/</span> <b id="crumb-current">DASHBOARD</b></div>
+        <div class="top-actions">
+          <select id="language-select" class="language-select" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option></select>
+          <button class="icon-btn" id="search-open" title="Search">⌕</button>
+          <div class="user-chip"><div class="avatar" id="user-avatar">T</div><div><strong id="user-name">Teacher</strong><small id="user-role">TEACHER</small></div></div>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow light">YOUR PROFESSIONAL STARTING POINT</div>
+            <h1>Teach with purpose.<br><span>Grow with Poliglota.</span></h1>
+            <p>Everything you need to understand our standards, prepare great lessons and confidently manage your classes.</p>
+            <button class="btn btn-light" id="continue-learning">Continue learning <span>→</span></button>
+          </div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-symbol">P<span>.</span></div><div class="hero-caption">KNOW<br>TEACH<br>OPERATE</div></div>
+        </div>
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR ONBOARDING JOURNEY</div><h2 id="welcome-title">Welcome to Academia Poliglota</h2><p class="muted">Complete the learning path and practical tasks below to prepare for your first class.</p></div>
+          <div class="progress-summary"><div class="progress-ring" id="progress-ring"><span id="overall-percent">0%</span></div><div><strong id="progress-count">0 of 10 modules</strong><small>completed</small></div></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon green">▦</span><div><strong id="stat-modules">10</strong><small>Training modules</small></div></article>
+          <article class="stat-card"><span class="stat-icon blue">▶</span><div><strong id="stat-lessons">30+</strong><small>Guided lessons</small></div></article>
+          <article class="stat-card"><span class="stat-icon purple">✓</span><div><strong id="stat-done">0</strong><small>Lessons completed</small></div></article>
+          <article class="stat-card"><span class="stat-icon amber">◷</span><div><strong>Self-paced</strong><small>Learn at your pace</small></div></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">THE LEARNING PATH</div><h2>Start here, move forward</h2></div><button class="text-btn" data-goto="courses">View all modules →</button></div>
+        <div class="module-grid" id="dashboard-modules"></div>
+        <div class="bottom-grid">
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR NEXT STEP</div><h3>Onboarding checklist</h3></div><span class="pill">Practical</span></div><div id="checklist"></div></article>
+          <article class="panel quote-panel"><div class="quote-mark">“</div><h3>Consistency creates confidence.</h3><p>Our teachers may have different teaching styles, but every student deserves the same high academic standards, preparation and care.</p><small>THE ACADEMIA POLIGLOTA TEACHING STANDARD</small></article>
+        </div>
+      </section>
+
+      <section id="view-courses" class="view">
+        <div class="page-heading"><div class="eyebrow">STRUCTURED ONBOARDING</div><h1>Training modules</h1><p>Work through the modules in order. Each lesson combines guidance, practical actions and knowledge checks.</p></div>
+        <div class="filter-row"><div class="filter-tabs"><button class="filter active" data-filter="all">All modules</button><button class="filter" data-filter="not-started">Not started</button><button class="filter" data-filter="in-progress">In progress</button><button class="filter" data-filter="completed">Completed</button></div><span class="muted small" id="module-total"></span></div>
+        <div class="module-grid full-grid" id="all-modules"></div>
+      </section>
+
+      <section id="view-lesson" class="view">
+        <div class="lesson-layout">
+          <aside class="lesson-sidebar"><button class="back-link" data-goto="courses">← All modules</button><div class="lesson-module-title" id="lesson-module-title"></div><div class="lesson-list" id="lesson-list"></div></aside>
+          <article class="lesson-content" id="lesson-content"></article>
+        </div>
+      </section>
+
+      <section id="view-handbook" class="view">
+        <div class="page-heading"><div class="eyebrow">THE REFERENCE LIBRARY</div><h1>Teacher handbook</h1><p>Institutional expectations and practical procedures. Use this as your day-to-day reference.</p></div>
+        <div class="handbook-layout"><div class="handbook-menu" id="handbook-menu"></div><article class="handbook-article" id="handbook-article"></article></div>
+      </section>
+
+      <section id="view-templates" class="view">
+        <div class="page-heading"><div class="eyebrow">READY-TO-USE MATERIALS</div><h1>Templates & resources</h1><p>Use these working templates to plan, deliver and report your teaching.</p></div>
+        <div class="resource-grid" id="resource-grid"></div>
+      </section>
+
+      <section id="view-glossary" class="view">
+        <div class="page-heading"><div class="eyebrow">FAST ANSWERS</div><h1>Quick reference</h1><p>Short answers to common teaching and platform questions.</p></div>
+        <div class="search-inline"><input id="glossary-search" placeholder="Search a topic, task or keyword…"><span>⌕</span></div>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+
+      <section id="view-assessment" class="view">
+        <div class="page-heading"><div class="eyebrow">TEACHER READINESS</div><h1>Assessment & certification</h1><p>Complete the knowledge assessment, submit your lesson plan and demonstrate your teaching skills to the Academic Coordinator.</p></div>
+        <div class="stat-grid assessment-weights">
+          <article class="stat-card"><div><strong>90%</strong><small>Knowledge assessment</small></div></article>
+          <article class="stat-card"><div><strong>10%</strong><small>Practical assessment</small></div></article>
+          <article class="stat-card"><div><strong>80%</strong><small>Overall pass mark</small></div></article>
+          <article class="stat-card"><div><strong>70%</strong><small>Minimum per section</small></div></article>
+        </div>
+        <div class="panel assessment-panel"><div class="panel-heading"><div><div class="eyebrow">STAGE 1</div><h3>Final knowledge assessment</h3></div><span class="pill">3 attempts</span></div><p class="muted">Questions are selected randomly. The assessment covers institutional knowledge, methodology, lesson planning, the teaching platform, Microsoft Teams, course management and classroom management. After three unsuccessful attempts, the Coordinator reviews your progress and may authorise another attempt.</p><div id="exam-status" class="exam-status">Loading your assessment history…</div><div id="exam-area"><button class="btn btn-primary" id="start-exam">Start knowledge assessment →</button></div></div>
+        <div class="panel assessment-panel"><div class="panel-heading"><div><div class="eyebrow">STAGE 2</div><h3>Submit your lesson plan</h3></div><span class="pill">Required</span></div><p class="muted">Submit a complete lesson plan demonstrating objectives, materials, lesson stages, timing, assessment, homework and reflection.</p><form id="lesson-plan-form" class="academy-form"><div class="form-grid"><label class="field">Course type<select id="plan-course" required><option>General English</option><option>Business English</option></select></label><label class="field">Level<select id="plan-level" required><option>A1</option><option>A2</option><option>B1</option><option>B1+</option><option>B2</option><option>C1</option></select></label></div><label class="field">Lesson plan title<input id="plan-title" required placeholder="e.g. Unit 2 — Talking about routines"></label><label class="field">Complete lesson plan<textarea id="plan-content" required rows="12" placeholder="Course and level; unit/pages; learning objectives; target language; materials; warm-up; presentation; guided practice; communicative production; independent practice; feedback and assessment; homework; reflection…"></textarea></label><button class="btn btn-primary" type="submit">Submit lesson plan</button><div id="plan-feedback" class="muted small"></div></form></div>
+        <div class="panel assessment-panel"><div class="panel-heading"><div><div class="eyebrow">STAGE 3</div><h3>Live practical demonstration</h3></div><span class="pill">Coordinator assessed</span></div><p>Your final practical assessment is conducted live with the Academic Coordinator. You must demonstrate the teaching platform, Microsoft Teams (where relevant), classroom management and a complete lesson. Lessons are not required to be recorded.</p><ol class="practical-list"><li>Demonstrate the teaching platform using your individual teacher account.</li><li>Demonstrate the relevant Microsoft Teams teaching workflow.</li><li>Teach a lesson to the Academic Coordinator.</li><li>Receive feedback and a practical assessment result.</li></ol><div class="callout">Your readiness status changes to <strong>Approved to Teach</strong> only after the required training, knowledge assessment, lesson-plan approval, practical assessment and Coordinator's final approval.</div></div>
+        <div class="panel assessment-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR RECORD</div><h3>My certificates</h3></div></div><div id="certificate-list" class="certificate-list"><p class="muted small">Certificates issued by the Academic Coordinator will appear here.</p></div></div>
+      </section>
+
+      <section id="view-admin" class="view">
+        <div class="page-heading"><div class="eyebrow">ACADEMIC COORDINATION</div><h1>Training overview</h1><p>Monitor teacher onboarding progress. This view requires an administrator account in Supabase.</p></div>
+        <div class="stat-grid"><article class="stat-card"><span class="stat-icon green">♙</span><div><strong id="admin-teachers">—</strong><small>Registered teachers</small></div></article><article class="stat-card"><span class="stat-icon blue">✓</span><div><strong id="admin-completed">—</strong><small>Approved teachers</small></div></article></div>
+        <div class="panel table-panel"><div class="panel-heading"><h3>Teacher progress</h3><button class="btn btn-secondary btn-small" id="admin-refresh">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Email</th><th>Training</th><th>Latest score</th><th>Readiness</th><th>Last activity</th></tr></thead><tbody id="admin-table"><tr><td colspan="6">Connect Supabase and sign in as the Academic Coordinator to view records.</td></tr></tbody></table></div></div>
+      </section>
+
+      <footer class="app-footer"><span>ACADEMIA POLIGLOTA · TEACHERS ACADEMY</span><span>KNOW · TEACH · OPERATE</span></footer>
+    </main>
+  </div>
+
+  <div id="search-modal" class="modal hidden"><div class="modal-backdrop" data-close="search"></div><div class="search-box"><button class="modal-close" data-close="search">×</button><div class="eyebrow">SEARCH THE ACADEMY</div><input id="global-search" placeholder="Try “attendance”, “Teams” or “lesson plan”…" autofocus><div id="search-results" class="search-results"></div></div></div>
+  <div id="video-modal" class="modal hidden"><div class="modal-backdrop" data-close="video"></div><div class="video-dialog"><button class="modal-close" data-close="video">×</button><div class="video-frame" id="video-frame"></div><h3 id="video-title"></h3><p id="video-description" class="muted"></p></div></div>
+  <script src="js/content.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
