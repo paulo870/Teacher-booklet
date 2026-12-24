@@ -7,7 +7,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_W9iO5HPlFCAwjnkQPLZC7A_Qw69pROq"; // S
 const CONTENT = window.ACADEMY_CONTENT;
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-let supabase = null, session = null, profile = null, currentModule = 0, currentLesson = 0, handbookIndex = 0, activeFilter = "all";
+let supabaseClient = null, session = null, profile = null; currentModule = 0, currentLesson = 0, handbookIndex = 0, activeFilter = "all";
 let progress = JSON.parse(localStorage.getItem("ap_teacher_progress") || "{}");
 let checklist = JSON.parse(localStorage.getItem("ap_teacher_checklist") || "{}");
 let videoProgress = JSON.parse(localStorage.getItem("ap_teacher_video_progress") || "{}");
